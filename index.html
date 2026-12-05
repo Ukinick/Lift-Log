@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lift Log</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--on:#fff;--bg:#f6f6f2;--card:#fff;--ink:#16181d;--mute:#6b7079;--line:#dcdcd4;--blue:#1d4ed8;--blue-t:#e4ebff;--red:#c2352a;--grn:#1d7a46;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1f2228;--ink:#eceae4;--mute:#9aa0aa;--line:#33373f;--blue:#7da2ff;--blue-t:#232c47;--red:#ff7a6d;--grn:#5fd391;--on:#10131a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--card:#1f2228;--ink:#eceae4;--mute:#9aa0aa;--line:#33373f;--blue:#7da2ff;--blue-t:#232c47;--red:#ff7a6d;--grn:#5fd391;--on:#10131a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+h1{font:700 30px/1 "Barlow Condensed",Impact,sans-serif;margin:6px 0 12px;letter-spacing:.2px}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button,.tab{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 6px;font:500 15px Barlow,system-ui,sans-serif;cursor:pointer;min-height:44px}
+.seg button.on,.tab.on{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.seg small{display:block;font-size:12px;opacity:.8}
+.tabs{display:flex;gap:6px;margin:4px 0 14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ex h2{font:700 22px/1.1 "Barlow Condensed",Impact,sans-serif;margin:0 0 2px}
+.last{color:var(--mute);font-size:14px;margin-bottom:8px}
+.last b{color:var(--ink);font-weight:500}
+.last .hi,.hi{color:var(--red);font-weight:700}
+.cht{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:6px}
+.cht select{width:100%;min-height:44px;font:500 17px Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.cht .seg{margin:0 0 6px}.cht .seg button{min-height:40px}
+.cht svg{width:100%;height:auto;display:block}
+.up{color:var(--red);font-weight:700;font-size:14px;margin:-4px 0 8px}
+.row{display:flex;gap:6px;align-items:end}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px;flex:1;min-width:0}
+input{width:100%;font:700 20px "Barlow Condensed",system-ui,sans-serif;padding:8px 4px;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+input.w{flex:1.3}
+.add{flex:0 0 44px;height:44px;border:1.5px dashed var(--line);background:none;color:var(--mute);border-radius:8px;font-size:22px;cursor:pointer}
+.pr{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.save{position:sticky;bottom:12px;width:100%;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:14px;font:700 18px Barlow,system-ui,sans-serif;cursor:pointer;margin-top:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--grn);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;display:none}
+.p{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.p svg{grid-column:1/3;width:100%;height:34px}
+.mini{display:flex;gap:8px;grid-column:1/3}
+.mini input{font-size:17px;min-height:40px}
+.grp{font:600 14px Barlow,sans-serif;color:var(--mute);margin:16px 0 6px}
+.hist{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+textarea{width:100%;height:110px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px monospace}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--mute)}
+.btn2{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 14px;margin-top:6px;min-height:44px;cursor:pointer;font:500 15px Barlow,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<h1>Lift Log</h1>
+<div class="tabs"><button class="tab on" data-t="today">Today</button><button class="tab" data-t="prog">Progress</button></div>
+<div id="today">
+ <div class="seg" id="wk"></div>
+ <div class="seg" id="days"></div>
+ <p class="note" id="sn"></p>
+ <div id="cards"></div>
+ <button class="save" id="save">Save session</button>
+</div>
+<div id="prog" hidden></div>
+<details><summary>Backup and restore</summary>
+ <p class="note">Copy this text somewhere safe. Paste a saved copy back in and tap Restore to load it.</p>
+ <textarea id="bk" aria-label="Backup data"></textarea>
+ <button class="btn2" id="rs">Restore</button>
+</details>
+</main>
+<div class="toast" id="toast" role="status">Saved</div>
+<script>
+const SESS={
+'C1':['Chest + Biceps 1',['Incline Bench Press','Drag Curls','Incline Flys','Bicep Cable Curls']],
+'C1.5':['Chest + Biceps 1.5',['Incline Bench Press','Drag Curls','Incline Hex Press','Bicep Cable Curls']],
+'C2':['Chest + Biceps 2',['Flat Bench','Incline Bicep Curls','Flat Hex Press','Dumbbell Sup. Curls']],
+'C2.5':['Chest + Biceps 2.5',['Flat Bench','Incline Bicep Curls','Flat Flys','Dumbbell Sup. Curls']],
+'B1':['Back + Triceps 1',['Pull Ups','Dips','Seated Cable Rows','Skull Crushers']],
+'B1.5':['Back + Triceps 1.5',['Upright Cable Rows','Overhead Tricep Extensions','Lateral Lift / Pull Ups','Tricep Pulldowns']],
+'B2':['Back + Triceps 2',['Pull Ups','Tricep Extensions','Upright Cable Rows','Tricep Pulldowns']],
+'B2.5':['Back + Triceps 2.5',['Pull Ups','Dips','Seated Cable Rows','Overhead Tricep Extensions']]};
+const WEEKS={A:{1:'C2',2:'B1.5',4:'C1.5',5:'B2.5'},B:{1:'C2.5',2:'B1',4:'C1',5:'B2'}};
+const DN={1:'Mon',2:'Tue',4:'Thu',5:'Fri'};
+/* [working weight, last sets, max reps, level note] copied from the whiteboard photos */
+const SEED={'Incline Bench Press':[175,[10,7,5],10,'lvl 4'],'Drag Curls':[70,[15,13,12],15],'Incline Flys':[52.5,[15,11,12],18,'lvl 4'],'Incline Hex Press':[52.5,[18,12,10],18,'lvl 4'],'Bicep Cable Curls':[65,[12,10,8],13],
+'Flat Bench':[205,[7,6,5],8],'Incline Bicep Curls':[35,[13,11,8],13,'lvl 6'],'Flat Hex Press':[52.5,[20,12,13],20],'Flat Flys':[52.5,[19,15,13],19],'Dumbbell Sup. Curls':[40,[10,8,8],11],
+'Pull Ups':[5,[14,9,6],14],'Dips':[60,[17,16,13],17],'Seated Cable Rows':[120,[15,12,10],15],'Skull Crushers':[75,[15,15,10],15],'Upright Cable Rows':[75,[15,12,9],15],
+'Overhead Tricep Extensions':[85,[17,14,13],17],'Lateral Lift / Pull Ups':[5,[5,7,5],7],'Tricep Pulldowns':[85,[14,10,8],14],'Tricep Extensions':[30,[13,10,10],13]};
+const KEY='liftlog-v1';
+let S=null;
+function fresh(){const ex={};for(const n in SEED){const[w,r,m,l]=SEED[n];ex[n]={w,max:m,lvl:l||'',hist:[{d:'Board',w,r}]}}return{wk:'A',ex}}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.ex)S=fresh();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}document.getElementById('bk').value=JSON.stringify(S)}
+const $=id=>document.getElementById(id);
+const dow=new Date().getDay();
+let day=DN[dow]?dow:(dow===3?4:dow===6?1:dow===0?1:1);
+let draft={};
+function nm(n){return n.replace(/[^a-z0-9]/gi,'_')}
+function last(e){return e.hist[e.hist.length-1]}
+function rr(r,sep){return r.map(v=>v>=15?`<span class="hi">${v}</span>`:v).join(sep)}
+function hot(l){return l.r.some(v=>v>=15)}
+function renderTop(){
+ $('wk').innerHTML=['A','B'].map(k=>`<button data-w="${k}" class="${S.wk===k?'on':''}">Week ${k}<small>${[1,2,4,5].map(d=>WEEKS[k][d].slice(1)).join(' / ')}</small></button>`).join('');
+ $('days').innerHTML=[1,2,4,5].map(d=>{const s=WEEKS[S.wk][d];return`<button data-d="${d}" class="${day===d?'on':''}">${DN[d]}<small>${SESS[s][0].replace(' + ','+').replace('Chest','Chest').slice(0,12)}</small></button>`}).join('');
+ $('sn').textContent=(dow===3?'Today is run, hike or abs. ':dow===6?'Today is run and abs. ':dow===0?'Today is rest. ':'')+'Pick the day you are lifting. Gray numbers are your last session.';
+}
+function renderCards(){
+ const sk=WEEKS[S.wk][day],ids=SESS[sk][1];
+ $('cards').innerHTML=ids.map(n=>{
+  const e=S.ex[n],l=last(e),id=nm(n),dr=draft[sk+n]||{w:e.w,r:l.r.map(()=>'')};
+  const inputs=dr.r.map((v,i)=>`<label>Set ${i+1}<input inputmode="numeric" data-k="${sk+n}" data-i="${i}" value="${v}" placeholder="${l.r[i]??''}" aria-label="${n} set ${i+1} reps"></label>`).join('');
+  return`<section class="ex"><h2>${n}${dr.pr?'<span class="pr">New max</span>':''}</h2>
+  <div class="last"><b>${l.w} lb</b> × ${rr(l.r,' / ')} · Max <b>${e.max}</b>${e.lvl?' · '+e.lvl:''}${l.d!=='Board'?' · '+l.d:''}</div>${hot(l)?'<div class="up">Hit 15+ reps last time. Increase the weight.</div>':''}
+  <div class="row"><label class="w">Weight (lb)<input class="w" inputmode="decimal" data-k="${sk+n}" data-w="1" value="${dr.w}" aria-label="${n} weight"></label>${inputs}<button class="add" data-add="${sk+n}" aria-label="Add a set">+</button></div></section>`}).join('');
+}
+function readDraft(){
+ document.querySelectorAll('#cards input').forEach(i=>{const k=i.dataset.k;const d=draft[k]=draft[k]||{w:'',r:[]};
+  if(i.dataset.w)d.w=i.value;else d.r[+i.dataset.i]=i.value})
+}
+function ensure(sk){SESS[sk][1].forEach(n=>{const k=sk+n;if(!draft[k]){const l=last(S.ex[n]);draft[k]={w:S.ex[n].w,r:l.r.map(()=> '')}}})}
+function show(){ensure(WEEKS[S.wk][day]);renderTop();renderCards()}
+$('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;readDraft();S.wk=b.dataset.w;persist();show()};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;readDraft();day=+b.dataset.d;show()};
+$('cards').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;readDraft();draft[b.dataset.add].r.push('');renderCards()};
+$('save').onclick=()=>{
+ readDraft();const sk=WEEKS[S.wk][day];let n=0;const date=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ SESS[sk][1].forEach(x=>{const k=sk+x,d=draft[k];const r=(d.r||[]).map(v=>parseInt(v,10)).filter(v=>v>0);
+  if(!r.length)return;const w=parseFloat(d.w)||S.ex[x].w,e=S.ex[x];
+  e.hist.push({d:date,w,r});e.w=w;const top=Math.max(...r);d.pr=top>e.max;if(d.pr)e.max=top;
+  d.r=r.map(()=>'');d.w=w;n++});
+ persist();renderCards();
+ const t=$('toast');t.textContent=n?`Saved ${n} exercise${n>1?'s':''}`:'Enter reps to save';t.style.background=n?'var(--grn)':'var(--red)';t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+function spark(h){
+ const v=h.map(x=>x.w*x.r.reduce((a,b)=>a+b,0));if(v.length<2)return'<svg viewBox="0 0 100 34" aria-hidden="true"></svg>';
+ const mn=Math.min(...v),mx=Math.max(...v),R=mx-mn||1;
+ const p=v.map((y,i)=>`${(i/(v.length-1))*96+2},${30-((y-mn)/R)*26}`).join(' ');
+ return`<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-label="Volume trend"><polyline points="${p}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+let cg={ex:null,m:'top'};
+function chart(){
+ const names=Object.keys(S.ex);if(!cg.ex||!S.ex[cg.ex])cg.ex=names[0];
+ const h=S.ex[cg.ex].hist,fn={top:x=>Math.max(...x.r),w:x=>x.w,vol:x=>x.w*x.r.reduce((a,b)=>a+b,0)}[cg.m],v=h.map(fn);
+ const W=320,H=180,L=40,R=14,T=16,B=28,mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)||Math.max(1,mx*.1),lo=mn-pad*.2,hi=mx+pad*.2;
+ const X=i=>L+(h.length<2?(W-L-R)/2:i*(W-L-R)/(h.length-1)),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B),fmt=n=>Math.round(n*10)/10;
+ let g='';for(let k=0;k<3;k++){const y=lo+(hi-lo)*k/2;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${L-5}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${fmt(y)}</text>`}
+ const pts=v.map((y,i)=>`${X(i)},${Y(y)}`).join(' ');
+ const dots=v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="4" fill="var(--blue)"/><text x="${X(i)}" y="${Y(y)-8}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${fmt(y)}</text>`).join('');
+ const lab=i=>h[i].d==='Board'?'Start':h[i].d;
+ const xl=`<text x="${X(0)}" y="${H-8}" text-anchor="${h.length>1?'start':'middle'}" font-size="11" fill="var(--mute)">${lab(0)}</text>`+(h.length>1?`<text x="${X(h.length-1)}" y="${H-8}" text-anchor="end" font-size="11" fill="var(--mute)">${lab(h.length-1)}</text>`:'');
+ const M=[['top','Top reps'],['w','Weight'],['vol','Volume']];
+ return`<div class="cht"><select data-cx="1" aria-label="Exercise">${names.map(n=>`<option${n===cg.ex?' selected':''}>${n}</option>`).join('')}</select><div class="seg">${M.map(([k,t])=>`<button data-cm="${k}" class="${cg.m===k?'on':''}">${t}</button>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${cg.ex} progress over time">${g}${h.length>1?`<polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`:''}${dots}${xl}</svg><p class="note" style="margin:4px 0 0">${h.length>1?'':'Log this exercise again to see a trend line. '}Volume = weight × total reps.</p></div>`}
+function renderProg(){
+ const groups=[['Chest + Biceps',['C1','C1.5','C2','C2.5']],['Back + Triceps',['B1','B1.5','B2','B2.5']]];let h='';
+ groups.forEach(([g,ks])=>{const seen=[];ks.forEach(k=>SESS[k][1].forEach(n=>{if(!seen.includes(n))seen.push(n)}));
+  h+=`<div class="grp">${g}</div>`+seen.map(n=>{const e=S.ex[n],l=last(e);
+   return`<section class="ex"><div class="p"><h2>${n}</h2><span class="last"><b>${e.max}</b> max reps</span>${spark(e.hist)}
+   <div class="mini"><label>Working weight (lb)<input inputmode="decimal" data-pw="${n}" value="${e.w}" aria-label="${n} working weight"></label><label>Max reps<input inputmode="numeric" data-pm="${n}" value="${e.max}" aria-label="${n} max reps"></label></div></div>
+   <div class="hist">${e.hist.length} log${e.hist.length>1?'s':''} · last ${l.d}: ${l.w} lb × ${rr(l.r,'/')}${hot(l)?' · <span class="hi">Increase weight</span>':''}</div></section>`}).join('')});
+ $('prog').innerHTML=chart()+h}
+$('prog').onclick=e=>{const b=e.target.closest('[data-cm]');if(!b)return;cg.m=b.dataset.cm;renderProg()};
+$('prog').onchange=e=>{const t=e.target;if(t.dataset.cx){cg.ex=t.value;renderProg();return}const n=t.dataset.pw||t.dataset.pm;if(!n)return;const v=parseFloat(t.value);if(!(v>=0))return;
+ if(t.dataset.pw)S.ex[n].w=v;else S.ex[n].max=Math.round(v);persist();renderProg()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ const t=b.dataset.t;$('today').hidden=t!=='today';$('prog').hidden=t!=='prog';
+ if(t==='prog'){readDraft();renderProg()}else show()});
+$('rs').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o.ex||!o.wk)throw 0;S=o;persist();draft={};show();$('toast').textContent='Restored';$('toast').style.background='var(--grn)';$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2000)}catch(e){$('bk').value='That backup could not be read. Paste the full copied text.'}};
+persist();show();
+</script>
+</body>
+</html>
